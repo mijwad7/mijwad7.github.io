@@ -29,7 +29,7 @@ export const journeyItems = [
   },
   {
     id: 5,
-    period: 'Aug 2025 – Present',
+    period: 'Aug 2025',
     title: 'Working on production systems',
     content: `I joined SaasyWay as a Backend Developer, contributing to production backend systems involving CRM integrations, workflow automation, APIs, webhooks, real-time synchronization, booking systems, service platforms, OCR workflows, and AI-assisted validation tools.`,
     color: 'amber',
@@ -37,8 +37,8 @@ export const journeyItems = [
   {
     id: 6,
     period: 'Now',
-    title: 'Growing into backend-heavy product engineering',
-    content: `Today, I'm focused on becoming a stronger engineer by improving how I design backend systems, structure APIs, debug production issues, understand business workflows, and build features that are reliable beyond the local development environment.`,
+    title: 'Taking AI from a prototype into a team’s daily work',
+    content: `At PremierQ in Bahrain, I work as an AI Implementation Strategist. My starting point has changed. Before I choose a framework or write an integration, I ask someone to show me how they do the work today.\n\nSales research brought that change into focus. Finding a possible project is only the first step. Someone has to check the sources, understand which companies are involved, and decide whether an introduction makes sense. Designing for that decision has taken me into process mapping, agent instructions, permissions and the way teams review AI output.`,
     color: 'cyan',
   },
 ];

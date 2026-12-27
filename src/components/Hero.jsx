@@ -1,347 +1,109 @@
-import { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
-import { Code2, Download, ArrowRight, MapPin, ChevronRight } from 'lucide-react';
+import { useState } from 'react';
+import { ArrowDown, CornerDownLeft, Code2, Download } from 'lucide-react';
 import { FaGithub, FaLinkedin } from 'react-icons/fa';
 import { links } from '../data/links';
 import { useMode } from '../context/ModeContext';
 
-const COMMANDS = {
-  journey: {
-    output: 'Redirecting to Developer Journey timeline...',
-    href: '#journey',
-  },
-  projects: {
-    output: 'Opening main projects showcase...',
-    href: '#projects',
-  },
-  stack: {
-    output: 'Initializing core technical skill mapping...',
-    href: '#stack',
-  },
-  experience: {
-    output: 'Accessing professional work history...',
-    href: '#experience',
-  },
-  contact: {
-    output: 'Opening contact information portal...',
-    href: '#contact',
-  },
-  whoami: {
-    output: 'Muhammed Mijwad — Full Stack & AI Developer based in Bahrain.',
-  },
-  help: {
-    output: 'Available commands: journey, projects, stack, experience, contact, whoami, clear',
-  },
+const destinations = {
+  journey: 'journey', work: 'ai-work', projects: 'projects', stack: 'stack',
+  experience: 'experience', contact: 'contact', research: 'research',
+};
+const bio = 'Muhammed Mijwad, AI Implementation Strategist at PremierQ in Bahrain.';
+const answers = {
+  now: 'Tracing a sales lead from the first project announcement to a verified brief the team can review.',
+  about: bio, whoami: bio,
+  help: 'Try now, about, whoami, clear, ' + Object.keys(destinations).join(', ') + '.',
 };
 
-function InteractiveTerminal() {
-  const [input, setInput] = useState('');
-  const [history, setHistory] = useState([
-    { type: 'output', content: 'System initialized. Type "help" to view commands.' },
-  ]);
-
-  const executeCommand = (rawCmd) => {
-    const cmd = rawCmd.trim().toLowerCase();
-    if (!cmd) return;
-
-    const newHistory = [...history, { type: 'input', content: rawCmd }];
-
-    if (cmd === 'clear') {
-      setHistory([{ type: 'output', content: 'Terminal history cleared.' }]);
-      return;
-    }
-
-    const response = COMMANDS[cmd];
-
-    if (response) {
-      newHistory.push({ type: 'output', content: response.output });
-      
-      // If command corresponds to navigation, scroll after a tiny delay
-      if (response.href) {
-        const targetId = response.href.replace('#', '');
-        setTimeout(() => {
-          const el = document.getElementById(targetId);
-          if (el) {
-            const yOffset = -80;
-            const y = el.getBoundingClientRect().top + window.pageYOffset + yOffset;
-            window.scrollTo({ top: y, behavior: 'smooth' });
-          }
-        }, 600);
-      }
-    } else {
-      newHistory.push({
-        type: 'error',
-        content: `Command not recognized: "${cmd}". Type "help" for list of commands.`,
-      });
-    }
-
-    setHistory(newHistory);
-  };
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    executeCommand(input);
-    setInput('');
-  };
-
+function Landscape() {
   return (
-    <div 
-      className="glass-card p-5 font-mono text-sm flex flex-col h-[380px] relative"
-      onClick={() => document.getElementById('terminal-input')?.focus()}
-    >
-      {/* Terminal Header */}
-      <div className="flex items-center gap-2 mb-3 pb-3 border-b border-white/5 shrink-0 cursor-default">
-        <div className="w-3 h-3 rounded-full bg-red-500/70" />
-        <div className="w-3 h-3 rounded-full bg-yellow-500/70" />
-        <div className="w-3 h-3 rounded-full bg-green-500/70" />
-        <span className="ml-2 text-white/30 text-xs flex-1">interactive-shell — zsh</span>
-        <span className="text-[10px] text-accent-cyan/60 border border-accent-cyan/20 px-1.5 py-0.5 rounded animate-pulse">
-          LIVE
-        </span>
-      </div>
+    <svg viewBox="0 0 1000 322" aria-hidden="true" className="w-full text-accent-cyan">
+      <defs>
+        <pattern id="dots" width="32" height="32" patternUnits="userSpaceOnUse">
+          <circle cx="16" cy="16" r="1.6" fill="currentColor" opacity=".3" />
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#dots)" />
+      {Array.from({ length: 34 }, (_, line) => {
+        const t = line / 33;
+        const points = Array.from({ length: 201 }, (_, i) => {
+          const u = i / 200;
+          const peak = (m, w) => Math.exp(-(((u - m) / w) ** 2));
+          const height = 131 * peak(.65 - t * .22, .115) + 67 * peak(.8 + t * .1, .09) + 70 * peak(.25 + t * .07, .13);
+          const y = 186 + 104 * t - (1 - t * .78) * height + Math.sin(17*u + t*9)*17 + Math.sin(31*u - t*4)*7 + Math.sin(53*u + t*5)*3;
+          return [i * 5, y.toFixed(1)].join(',');
+        });
+        return <polyline key={line} points={points.join(' ')} fill="none" stroke="currentColor" strokeWidth="1.9" opacity={.19 + .73 * Math.sin(Math.PI * (t + .03))} />;
+      })}
+    </svg>
+  );
+}
 
-      {/* Scrollable History Output */}
-      <div className="flex-1 overflow-y-auto mb-4 space-y-2.5 pr-1 custom-scrollbar">
-        {history.map((line, i) => (
-          <div key={i} className="leading-relaxed">
-            {line.type === 'input' ? (
-              <div className="flex items-center gap-2">
-                <span className="text-accent-cyan/70 font-bold">{'>'}</span>
-                <span className="text-white/90">{line.content}</span>
-              </div>
-            ) : line.type === 'error' ? (
-              <div className="text-red-400/80 pl-4 text-xs">{line.content}</div>
-            ) : (
-              <div className="text-white/45 pl-4 text-xs">{line.content}</div>
-            )}
-          </div>
-        ))}
-        
-        {/* Form Input Line */}
-        <form onSubmit={handleSubmit} className="flex items-center gap-2 pt-1">
-          <label htmlFor="terminal-input" className="text-accent-cyan/70 font-bold">{'>'}</label>
-          <div className="relative flex-1">
-            <input
-              id="terminal-input"
-              type="text"
-              autoComplete="off"
-              autoCorrect="off"
-              spellCheck="false"
-              className="w-full bg-transparent border-none outline-none text-white/90 p-0 caret-accent-cyan focus:ring-0"
-              value={input}
-              onChange={(e) => setInput(e.target.value)}
-              placeholder='Try "journey" or type command...'
-            />
-          </div>
+const landscape = <Landscape />;
+
+function InteractiveTerminal() {
+  const [entry, setEntry] = useState({ command: 'now', output: answers.now });
+  function run(value) {
+    const command = value.trim().toLowerCase().replace(/^\//, '') || 'help';
+    const target = Object.hasOwn(destinations, command) && document.getElementById(destinations[command]);
+    if (target) {
+      target.scrollIntoView();
+      setEntry({ command, output: target.querySelector('h2')?.textContent });
+    } else if (command === 'clear') {
+      setEntry(null);
+    } else {
+      setEntry({ command, output: Object.hasOwn(answers, command) ? answers[command] : 'Unknown command. Type help for the list.' });
+    }
+  }
+  return (
+    <div className="overflow-hidden rounded-xl border border-[#303943] bg-[#0e131a] font-mono text-sm">
+      <div className="flex items-center gap-1.5 bg-[#171d25] px-4 py-3 text-xs text-slate-300">
+        <i className="size-2.5 rounded-full bg-[#e98478]" /><i className="size-2.5 rounded-full bg-[#eac16e]" /><i className="size-2.5 rounded-full bg-[#68c994]" />
+        <span className="mx-auto pr-10">mijwad@portfolio ~</span>
+      </div>
+      {landscape}
+      <div className="px-[6%] pb-4 pt-2">
+        <div aria-live="polite" className="min-h-20 break-words">
+          {entry && <><span className="text-accent-cyan">❯ </span>{entry.command}<p className="mt-1 leading-relaxed text-slate-300">{entry.output}</p></>}
+        </div>
+        <form className="mt-3 flex items-center gap-3" onSubmit={event => {
+          event.preventDefault();
+          run(event.currentTarget.elements.command.value);
+          event.currentTarget.reset();
+        }}>
+          <span className="text-accent-cyan">❯</span>
+          <input name="command" maxLength={48} aria-label="Portfolio command" className="min-w-0 flex-1 bg-transparent text-base md:text-sm" autoComplete="off" placeholder="Type help or try a command" />
+          <button aria-label="Run command" className="p-2 hover:text-accent-cyan"><CornerDownLeft size={16} /></button>
         </form>
       </div>
-
-      {/* Quick Nav Buttons (Terminal Footer) */}
-      <div className="pt-3 border-t border-white/5 shrink-0">
-        <div className="text-white/20 text-[10px] uppercase tracking-widest mb-2 font-bold cursor-default">
-          // Quick execution shortcuts
-        </div>
-        <div className="flex flex-wrap gap-1.5">
-          {['journey', 'projects', 'stack', 'experience', 'contact'].map((cmd) => (
-            <button
-              key={cmd}
-              onClick={(e) => {
-                e.stopPropagation();
-                executeCommand(cmd);
-              }}
-              className="px-2 py-1 rounded bg-white/4 border border-white/8 hover:border-accent-cyan/30 hover:bg-accent-cyan/5 text-xs font-mono text-white/40 hover:text-accent-cyan transition-all"
-            >
-              {cmd}
-            </button>
-          ))}
-        </div>
+      <div className="flex flex-wrap justify-between gap-x-2 border-t border-border-mid px-[6%] text-xs text-slate-300 sm:text-sm">
+        {['about', 'work', 'stack', 'contact'].map(cmd => <button key={cmd} onClick={() => run(cmd)} className="py-4 hover:text-accent-cyan"><span className="text-accent-cyan">/</span>{cmd}</button>)}
       </div>
     </div>
   );
 }
 
 export default function Hero() {
-  const { mode } = useMode();
-  const isResume = mode === 'resume';
-
+  const story = useMode().mode === 'story';
   return (
-    <section id="hero" className="relative min-h-screen flex items-center pt-20 pb-16 overflow-hidden">
-      {/* Background gradient blobs */}
-      <div className="absolute inset-0 pointer-events-none">
-        <div
-          className="absolute top-1/4 left-1/3 w-96 h-96 rounded-full opacity-10 blur-3xl"
-          style={{ background: 'radial-gradient(circle, #00e5ff 0%, transparent 70%)' }}
-          aria-hidden="true"
-        />
-        <div
-          className="absolute bottom-1/4 right-1/4 w-72 h-72 rounded-full opacity-8 blur-3xl"
-          style={{ background: 'radial-gradient(circle, #8b5cf6 0%, transparent 70%)' }}
-          aria-hidden="true"
-        />
-      </div>
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-          {/* Left: text content */}
-          <div className="flex flex-col gap-6">
-            {/* Status badge */}
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1 }}
-              className="flex items-center gap-2"
-            >
-              <span className="flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono bg-emerald-500/10 border border-emerald-500/20 text-emerald-400">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse-slow" />
-                Backend Developer at SaasyWay
-              </span>
-              <span className="flex items-center gap-1.5 text-white/40 text-xs">
-                <MapPin size={11} />
-                Bahrain
-              </span>
-            </motion.div>
-
-            {/* Name */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
-            >
-              <p className="text-white/40 font-mono text-sm mb-2 tracking-wider">Muhammed Mijwad</p>
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black leading-tight text-white">
-                {isResume ? (
-                  <>
-                    Full Stack & <span className="gradient-text">AI Developer</span>
-                  </>
-                ) : (
-                  <>
-                    Building APIs, full-stack products, and{' '}
-                    <span className="gradient-text">AI workflows</span> that hold together.
-                  </>
-                )}
-              </h1>
-            </motion.div>
-
-            {/* Subheading */}
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.35 }}
-              className="text-white/50 text-base sm:text-lg leading-relaxed max-w-xl"
-            >
-              I work across the stack, from Django, React, and PostgreSQL to REST APIs, and I use AI where it makes the product more useful.
-            </motion.p>
-
-            {/* Supporting line */}
-            {!isResume && (
-              <motion.p
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.45 }}
-                className="text-white/30 text-sm leading-relaxed max-w-xl font-mono border-l-2 border-accent-cyan/30 pl-3"
-              >
-                Here you’ll find the projects, production contributions, and lessons that shaped how I think, build, debug, and grow as a developer.
-              </motion.p>
-            )}
-
-            {/* CTAs */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.55 }}
-              className="flex flex-wrap gap-3"
-            >
-              <button
-                onClick={() => {
-                  const el = document.getElementById('production');
-                  if (el) {
-                    const yOffset = -80;
-                    const y = el.getBoundingClientRect().top + window.pageYOffset + yOffset;
-                    window.scrollTo({ top: y, behavior: 'smooth' });
-                  }
-                }}
-                className="btn-primary"
-              >
-                View My Work <ArrowRight size={14} />
-              </button>
-              {!isResume && (
-                <button
-                  onClick={() => {
-                    const el = document.getElementById('journey');
-                    if (el) {
-                      const yOffset = -80;
-                      const y = el.getBoundingClientRect().top + window.pageYOffset + yOffset;
-                      window.scrollTo({ top: y, behavior: 'smooth' });
-                    }
-                  }}
-                  className="btn-secondary"
-                >
-                  Explore My Journey
-                </button>
-              )}
-            </motion.div>
-
-            {/* Icon links */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.65 }}
-              className="flex flex-wrap items-center gap-3"
-            >
-              <a href={links.github} target="_blank" rel="noreferrer" className="btn-secondary text-xs">
-                <FaGithub size={13} /> GitHub
-              </a>
-              <a href={links.linkedin} target="_blank" rel="noreferrer" className="btn-secondary text-xs">
-                <FaLinkedin size={13} /> LinkedIn
-              </a>
-              <a href={links.leetcode} target="_blank" rel="noreferrer" className="btn-secondary text-xs">
-                <Code2 size={13} /> LeetCode
-              </a>
-              <a href={links.resume} target="_blank" rel="noreferrer" className="btn-secondary text-xs">
-                <Download size={13} /> Resume
-              </a>
-            </motion.div>
+    <section id="hero" className="mx-auto max-w-7xl px-5 pb-16 pt-28 sm:px-8 lg:pb-24 lg:pt-36">
+      <div className={story ? 'grid items-center gap-12 md:grid-cols-2 lg:gap-16' : 'max-w-4xl mx-auto'}>
+        <div>
+          <p className="flex items-center gap-3 font-mono text-sm text-slate-300"><span className="size-2 rounded-full bg-accent-cyan" />PremierQ &nbsp;/&nbsp; Bahrain</p>
+          <h1 className={'my-5 font-bold leading-[.99] tracking-[-.07em] ' + (story ? 'text-[clamp(2.75rem,7vw,5.75rem)]' : 'text-4xl')}>Muhammed {story && <br />}Mijwad<span className="text-accent-cyan">.</span></h1>
+          <p className="mb-4 text-xl font-medium tracking-tight text-accent-cyan lg:text-2xl">Applied AI Engineer</p>
+          <p className="max-w-2xl text-base leading-relaxed text-slate-300 lg:text-lg">I build AI agents and connect the software teams use every day. At PremierQ, that means following work across departments, from the moment sales spots a possible project to the point where finance needs a handoff.</p>
+          {story && <p className="mt-3 max-w-xl leading-relaxed text-slate-300">My background is in backend engineering. I use it to decide which steps need an AI model, which belong in code, and where someone needs to check the evidence before acting.</p>}
+          <div className="mt-7 flex flex-wrap gap-3">
+            <a className="btn-primary" href="#ai-work">View AI work <ArrowDown size={16} /></a>
+            <a className="btn-secondary" href={story ? '#journey' : '#experience'}>{story ? 'My journey' : 'Experience'}</a>
           </div>
-
-          {/* Right: interactive terminal or resume summary */}
-          {!isResume ? (
-            <motion.div
-              initial={{ opacity: 0, x: 30 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.3, duration: 0.6 }}
-              className="flex flex-col"
-            >
-              <InteractiveTerminal />
-            </motion.div>
-          ) : (
-            <motion.div
-              initial={{ opacity: 0, x: 30 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.3, duration: 0.6 }}
-              className="glass-card p-8 flex flex-col justify-center h-full border border-accent-cyan/20 bg-accent-cyan/5"
-            >
-              <h3 className="text-xl font-bold text-white mb-4">Core Competencies</h3>
-              <ul className="space-y-3 text-white/70 text-sm">
-                <li className="flex items-start gap-2">
-                  <span className="text-accent-cyan mt-1">▹</span>
-                  <span><strong>Backend Engineering:</strong> Designing RESTful APIs, database modeling, and scalable architecture using Django and Node.js.</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-accent-cyan mt-1">▹</span>
-                  <span><strong>Frontend Development:</strong> Building responsive, interactive web applications with React, Vite, and modern CSS frameworks.</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-accent-cyan mt-1">▹</span>
-                  <span><strong>Infrastructure & Ops:</strong> Deploying robust applications using AWS (EC2, S3), Redis, PostgreSQL, and Nginx.</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-accent-cyan mt-1">▹</span>
-                  <span><strong>AI Workflows:</strong> Using LLM APIs inside product features, together with the backend and frontend around them.</span>
-                </li>
-              </ul>
-            </motion.div>
-          )}
+          <div className="profile-links">
+            <a href={links.github}><FaGithub /> GitHub</a><a href={links.linkedin}><FaLinkedin /> LinkedIn</a>
+            <a href={links.leetcode}><Code2 size={16} /> LeetCode</a><a href={links.resume}><Download size={15} /> CV</a>
+          </div>
         </div>
+        {story && <InteractiveTerminal />}
       </div>
     </section>
   );

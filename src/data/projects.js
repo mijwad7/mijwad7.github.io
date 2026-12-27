@@ -1,28 +1,5 @@
 export const projects = [
   {
-    id: 1,
-    name: 'ElevateHub',
-    subtitle: 'Collaborative E-learning Platform',
-    description:
-      'A full-stack collaborative learning platform built to connect mentors and learners through discussions, resources, real-time chat, video calling, and structured learning interactions.',
-    features: [
-      'JWT-based authentication and protected user flows',
-      'Discussion and resource-sharing systems',
-      'Real-time chat using WebSockets and Django Channels',
-      'Video calling flow using WebRTC',
-      'Mentor-student interaction features',
-      'Backend architecture with Django REST Framework, Redis, PostgreSQL, AWS EC2, and AWS RDS',
-    ],
-    learned:
-      'This project helped me understand how full-stack applications are structured beyond simple CRUD: real-time communication, state management, API design, deployment, and handling multiple user roles.',
-    stack: ['Django', 'Django REST Framework', 'React', 'Redux', 'PostgreSQL', 'Redis', 'Django Channels', 'JWT Auth', 'WebSockets', 'WebRTC', 'AWS EC2', 'AWS RDS', 'Vercel'],
-    github: 'https://github.com/mijwad7/elevateHub',
-    demo: null,
-    color: 'cyan',
-    image: '/projects/elevatehub.png',
-    featured: true,
-  },
-  {
     id: 2,
     name: 'SkillSage',
     subtitle: 'AI-Powered Skill Verification Platform',
@@ -44,6 +21,29 @@ export const projects = [
     demo: 'https://www.loom.com/share/75beabb75d5e440a8177e88fcf3d7ff4',
     color: 'violet',
     image: '/projects/skillsage.png',
+    featured: true,
+  },
+  {
+    id: 1,
+    name: 'ElevateHub',
+    subtitle: 'Collaborative E-learning Platform',
+    description:
+      'A full-stack collaborative learning platform built to connect mentors and learners through discussions, resources, real-time chat, video calling, and structured learning interactions.',
+    features: [
+      'JWT-based authentication and protected user flows',
+      'Discussion and resource-sharing systems',
+      'Real-time chat using WebSockets and Django Channels',
+      'Video calling flow using WebRTC',
+      'Mentor-student interaction features',
+      'Backend architecture with Django REST Framework, Redis, PostgreSQL, AWS EC2, and AWS RDS',
+    ],
+    learned:
+      'This project helped me understand how full-stack applications are structured beyond simple CRUD: real-time communication, state management, API design, deployment, and handling multiple user roles.',
+    stack: ['Django', 'Django REST Framework', 'React', 'Redux', 'PostgreSQL', 'Redis', 'Django Channels', 'JWT Auth', 'WebSockets', 'WebRTC', 'AWS EC2', 'AWS RDS', 'Vercel'],
+    github: 'https://github.com/mijwad7/elevateHub',
+    demo: null,
+    color: 'cyan',
+    image: '/projects/elevatehub.png',
     featured: true,
   },
   {

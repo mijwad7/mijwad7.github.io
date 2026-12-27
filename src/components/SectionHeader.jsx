@@ -13,15 +13,15 @@ export default function SectionHeader({ label, title, subtitle, align = 'left' }
     >
       {label && (
         <div className="flex items-center gap-3">
-          <span className="h-px w-8 bg-accent-cyan/50" />
-          <span className="terminal-text text-xs uppercase tracking-widest opacity-70">{label}</span>
+          <span aria-hidden="true" className="font-mono text-accent-cyan">{'//'}</span>
+          <span className="terminal-text text-xs uppercase tracking-widest">{label}</span>
         </div>
       )}
-      <h2 className="text-3xl sm:text-4xl font-bold text-white leading-tight text-balance">
+      <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-white leading-tight text-balance">
         {title}
       </h2>
       {subtitle && (
-        <p className="text-white/50 text-base sm:text-lg max-w-2xl leading-relaxed">
+        <p className="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed">
           {subtitle}
         </p>
       )}

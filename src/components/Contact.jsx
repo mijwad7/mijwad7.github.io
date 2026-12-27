@@ -10,8 +10,8 @@ export default function Contact() {
       <div className="max-w-4xl mx-auto">
         <SectionHeader
           label="Contact"
-          title="Open to meaningful engineering opportunities"
-          subtitle="I'm interested in full-stack and backend-focused roles where I can keep growing as a developer, contribute to real products, and work on backend systems, APIs, automation workflows, real-time systems, and full-stack applications."
+          title="Let’s talk about AI implementation"
+          subtitle="I’m based in Bahrain and interested in roles where I can work directly with teams, build AI agents and connect existing business systems. If you’re exploring a workflow that still depends on manual research or repeated handoffs, I’d be glad to hear how it works today."
           align="center"
         />
 

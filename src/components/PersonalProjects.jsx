@@ -36,8 +36,8 @@ export default function PersonalProjects() {
       <div className="max-w-7xl mx-auto">
         <SectionHeader
           label="Projects"
-          title="Projects I built to learn deeply"
-          subtitle="These projects helped me move from learning concepts to building complete applications. Each one pushed me into a different part of web development: authentication, real-time communication, API design, database modeling, deployment, AI integration, and user-facing product flows."
+          title="Independent software projects"
+          subtitle="SkillSage grew out of a question about assessment. How do you turn an open-ended answer into useful feedback? ElevateHub and ShopHive explore different engineering challenges, from real-time collaboration to managing the state of a customer order."
         />
 
         <div

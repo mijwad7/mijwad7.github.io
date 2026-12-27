@@ -56,7 +56,7 @@ export default function JourneyTimeline() {
       <div className="max-w-4xl mx-auto">
         <SectionHeader
           label="Journey"
-          title="From curiosity to production systems"
+          title="From multimedia to applied AI"
         />
         <div className="mt-8">
           {journeyItems.map((item, i) => (

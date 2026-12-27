@@ -75,7 +75,7 @@ export default function EarlierProjects() {
                   {/* Tech tags */}
                   <div className="flex flex-wrap gap-1 mt-auto">
                     <AnimatePresence>
-                      {displayedTech.map((t, j) => (
+                      {displayedTech.map(t => (
                         <motion.span
                           key={t}
                           initial={{ opacity: 0, scale: 0.8 }}

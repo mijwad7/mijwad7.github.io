@@ -1,3 +1,4 @@
+import { Implementation, Research } from './components/Implementation';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import CurrentFocus from './components/CurrentFocus';
@@ -24,13 +25,6 @@ export default function App() {
       {!isResume && <ScrollProgressTimeline />}
 
       <main>
-        {/* Subtle top gradient */}
-        <div
-          className="fixed top-0 left-0 right-0 h-px z-40 pointer-events-none"
-          style={{ background: 'linear-gradient(90deg, transparent, rgba(0,229,255,0.3), transparent)' }}
-          aria-hidden="true"
-        />
-
         <Hero />
 
         <div className="section-divider mx-8 sm:mx-16 lg:mx-32" aria-hidden="true" />
@@ -45,6 +39,7 @@ export default function App() {
 
         <div className="section-divider mx-8 sm:mx-16 lg:mx-32" aria-hidden="true" />
         <Experience />
+        <Implementation />
 
         <div className="section-divider mx-8 sm:mx-16 lg:mx-32" aria-hidden="true" />
         <ProductionSystems />
@@ -61,6 +56,7 @@ export default function App() {
 
         <div className="section-divider mx-8 sm:mx-16 lg:mx-32" aria-hidden="true" />
         <TechStack />
+        <Research />
 
         <div className="section-divider mx-8 sm:mx-16 lg:mx-32" aria-hidden="true" />
         <Education />

@@ -5,10 +5,15 @@ const sections = [
   { id: 'current-focus', label: 'Focus' },
   { id: 'journey', label: 'Journey' },
   { id: 'experience', label: 'Experience' },
+  { id: 'premierq', label: 'PremierQ' },
+  { id: 'ai-work', label: 'AI work' },
+  { id: 'impact', label: 'Impact' },
+  { id: 'approach', label: 'Approach' },
   { id: 'production', label: 'Production' },
   { id: 'projects', label: 'Projects' },
   { id: 'foundation', label: 'Foundation' },
   { id: 'stack', label: 'Stack' },
+  { id: 'research', label: 'Research' },
   { id: 'education', label: 'Education' },
   { id: 'contact', label: 'Contact' },
 ];
@@ -46,7 +51,7 @@ export default function ScrollProgressTimeline() {
   }, []);
 
   return (
-    <div className="hidden xl:flex fixed left-4 top-1/2 -translate-y-1/2 z-40 flex-col gap-1">
+    <div className="hidden xl:flex fixed left-2 top-1/2 -translate-y-1/2 z-40 flex-col gap-1">
       {sections.map(({ id, label }) => {
         const isActive = active === id;
         return (
@@ -61,15 +66,15 @@ export default function ScrollProgressTimeline() {
               }
             }}
             title={label}
-            className="group flex items-center gap-2 py-1"
+            className="group relative flex items-center gap-2 py-1"
           >
             <div
               className={`h-0.5 transition-all duration-300 rounded-full ${
-                isActive ? 'w-6 bg-accent-cyan' : 'w-3 bg-white/20 group-hover:w-5 group-hover:bg-white/40'
+                isActive ? 'w-4 bg-accent-cyan' : 'w-2 bg-white/20 group-hover:w-5 group-hover:bg-white/40'
               }`}
             />
             <span
-              className={`text-[10px] uppercase tracking-widest font-mono transition-all duration-200 opacity-0 group-hover:opacity-100 ${
+              className={`absolute left-6 pointer-events-none whitespace-nowrap bg-surface px-2 text-[10px] uppercase tracking-widest font-mono transition-all duration-200 opacity-0 group-hover:opacity-100 ${
                 isActive ? 'text-accent-cyan' : 'text-white/40'
               }`}
             >

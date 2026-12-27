@@ -41,14 +41,14 @@ export default function Experience() {
   return (
     <section id="experience" className="py-24 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
-        <SectionHeader label="Experience" title={isResume ? 'Professional Experience' : "Where I've applied my skills"} />
+        <SectionHeader label="Experience" title={isResume ? 'Professional Experience' : "From software engineering to AI implementation"} />
 
         <div
           ref={containerRef}
           onScroll={handleScroll}
           className={isResume 
             ? "grid gap-6 grid-cols-1 max-w-4xl mx-auto" 
-            : "flex overflow-x-auto snap-x snap-mandatory gap-6 pb-6 -mx-4 px-4 sm:mx-0 sm:px-0 lg:grid lg:grid-cols-2 no-scrollbar items-stretch"
+            : "flex overflow-x-auto snap-x snap-mandatory gap-6 pb-6 -mx-4 px-4 sm:mx-0 sm:px-0 lg:grid lg:grid-cols-2 lg:[&>*:first-child]:col-span-2 no-scrollbar items-stretch"
           }
         >
           {experiences.map((exp, i) => {

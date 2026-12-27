@@ -1,5 +1,33 @@
 export const capabilities = [
   {
+    id: 9,
+    category: 'AI Implementation',
+    tools: ['Process mapping', 'Pilot design', 'Tool evaluation'],
+    useCase: 'I follow a real task across teams, identify where people wait or repeat work, and compare a rule, an AI assistant and a custom integration before choosing a pilot.',
+    color: 'cyan',
+  },
+  {
+    id: 10,
+    category: 'Agents & Research',
+    tools: ['ChatGPT Business', 'ClickUp', 'Apollo'],
+    useCase: 'I design research agents around linked records and verifiable sources. In sales research, I distinguish a company’s role in a project from an individual’s job title.',
+    color: 'cyan',
+  },
+  {
+    id: 11,
+    category: 'Review & Evaluation',
+    tools: ['Source checks', 'Human approval', 'Exception handling'],
+    useCase: 'I design review steps for missing documents, conflicting dates and uncertain contact matches. Reviewers can see why the assistant reached a conclusion and decide whether to act.',
+    color: 'cyan',
+  },
+  {
+    id: 12,
+    category: 'Team Adoption',
+    tools: ['Playbooks', 'Documentation', 'Access testing'],
+    useCase: 'I turn a successful one-off interaction into reusable instructions, specifying what to open, what the result should contain and what to do when the assistant cannot access a record.',
+    color: 'cyan',
+  },
+  {
     id: 1,
     category: 'Backend Development',
     tools: ['Python', 'Django', 'DRF', 'FastAPI'],

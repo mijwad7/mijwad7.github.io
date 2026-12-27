@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronDown, ChevronUp } from 'lucide-react';
-import * as LucideIcons from 'lucide-react';
+import { ChevronDown, ChevronUp, GitBranch, Calendar, Shield, Zap, BarChart3, FileCheck, Server } from 'lucide-react';
+
+const icons = { GitBranch, Calendar, Shield, Zap, BarChart3, FileCheck };
 
 const colorMap = {
   cyan: {
@@ -44,7 +45,7 @@ const colorMap = {
 export default function ProductionSystemCard({ system, index }) {
   const [expanded, setExpanded] = useState(false);
   const c = colorMap[system.color] || colorMap.cyan;
-  const Icon = LucideIcons[system.icon] || LucideIcons.Server;
+  const Icon = icons[system.icon] || Server;
 
   return (
     <motion.div
@@ -62,14 +63,14 @@ export default function ProductionSystemCard({ system, index }) {
           </div>
           <div className="flex-1 min-w-0">
             <h3 className="font-bold text-white text-sm leading-snug">{system.name}</h3>
-            <p className="text-white/40 text-xs mt-1 leading-relaxed">{system.summary}</p>
+            <p className="text-slate-300 text-sm mt-1 leading-relaxed">{system.summary}</p>
           </div>
         </div>
 
         {/* My contribution */}
         <div>
-          <p className="text-white/25 text-xs font-mono uppercase tracking-widest mb-1.5">My contribution</p>
-          <p className="text-white/55 text-xs leading-relaxed">{system.contribution}</p>
+          <p className="text-slate-400 text-xs font-mono uppercase tracking-widest mb-1.5">My contribution</p>
+          <p className="text-slate-300 text-sm leading-relaxed">{system.contribution}</p>
         </div>
 
         {/* Stack tags */}
@@ -80,7 +81,7 @@ export default function ProductionSystemCard({ system, index }) {
             </span>
           ))}
           {system.stack.length > 4 && (
-            <span className="inline-flex items-center px-2 py-0.5 rounded text-xs border border-white/10 text-white/30">
+            <span className="inline-flex items-center px-2 py-0.5 rounded text-xs border border-white/10 text-slate-400">
               +{system.stack.length - 4} more
             </span>
           )}
@@ -90,10 +91,10 @@ export default function ProductionSystemCard({ system, index }) {
       {/* Expand button */}
       <button
         onClick={() => setExpanded(!expanded)}
-        className="flex items-center gap-1.5 px-5 py-2.5 text-xs text-white/30 hover:text-white/60 transition-colors border-t border-white/5 bg-white/2 hover:bg-white/4"
+        className="flex items-center gap-1.5 px-5 py-2.5 text-xs text-slate-400 hover:text-white/60 transition-colors border-t border-white/5 bg-white/2 hover:bg-white/4"
       >
         {expanded ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
-        {expanded ? 'Hide technical depth' : 'View technical depth'}
+        {expanded ? 'Hide technical depth' : 'View implementation details'}
       </button>
 
       {/* Expanded: technical depth + full stack */}
@@ -108,11 +109,11 @@ export default function ProductionSystemCard({ system, index }) {
           >
             <div className="px-5 pt-4 pb-5 border-t border-white/5 space-y-4">
               <div>
-                <p className="text-white/25 text-xs font-mono uppercase tracking-widest mb-1.5">Technical depth</p>
-                <p className="text-white/50 text-xs leading-relaxed">{system.technicalDepth}</p>
+                <p className="text-slate-400 text-xs font-mono uppercase tracking-widest mb-1.5">Technical depth</p>
+                <p className="text-slate-300 text-sm leading-relaxed">{system.technicalDepth}</p>
               </div>
               <div>
-                <p className="text-white/25 text-xs font-mono uppercase tracking-widest mb-1.5">Full stack / concepts</p>
+                <p className="text-slate-400 text-xs font-mono uppercase tracking-widest mb-1.5">Full stack / concepts</p>
                 <div className="flex flex-wrap gap-1">
                   {system.stack.map((s, i) => (
                     <span key={i} className={`inline-flex items-center px-2 py-0.5 rounded text-xs border ${c.badge}`}>

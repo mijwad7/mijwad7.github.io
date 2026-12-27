@@ -9,16 +9,16 @@ export default {
     extend: {
       colors: {
         surface: {
-          DEFAULT: '#0d0f14',
+          DEFAULT: '#0b0e13',
           1: '#111318',
           2: '#161920',
           3: '#1c2028',
           4: '#222633',
         },
         accent: {
-          cyan: '#00e5ff',
-          blue: '#3b82f6',
-          violet: '#8b5cf6',
+          cyan: '#61e3e2',
+          blue: '#82b5ea',
+          violet: '#b09ce3',
           emerald: '#10b981',
           amber: '#f59e0b',
         },
@@ -30,7 +30,7 @@ export default {
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
-        mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
+        mono: ['IBM Plex Mono', 'Fira Code', 'monospace'],
       },
       backgroundImage: {
         'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',

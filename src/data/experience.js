@@ -1,12 +1,29 @@
 export const experiences = [
   {
+    id: 3,
+    role: 'AI Implementation Strategist',
+    company: 'PremierQ, Bahrain',
+    period: '2026 – Present',
+    type: 'On-site',
+    description: 'I work across departments to identify tasks worth automating, evaluate tools and design pilots around the way people already work. My role spans business analysis, hands-on integration and writing the instructions that let another person use the solution.',
+    contributionAreas: ['AI agents', 'Process discovery', 'ClickUp', 'Apollo', 'ChatGPT Business', 'Workflow testing', 'Team adoption'],
+    bullets: [
+      'Designed a sales research workflow that links project discovery, company research and contact verification to an opportunity record in ClickUp.',
+      'Developed a shared outreach playbook that turns linked project evidence into a reviewable first draft and keeps approval separate from sending.',
+      'Investigated workspace permissions and agent access when an assistant could not reach the same records as the person using it.',
+      'Tested an invoice-readiness notification and explored how finance could verify project information before acting.',
+      'Evaluated access, licensing and integration options for AI assistance inside AutoCAD and Adobe workflows.',
+    ],
+    color: 'cyan',
+  },
+  {
     id: 1,
     role: 'Backend Developer',
     company: 'SaasyWay, Remote',
-    period: 'Aug 2025 – Present',
+    period: 'Joined Aug 2025',
     type: 'Full-time',
     description:
-      'Working on production backend systems, APIs, CRM integrations, booking and service workflows, and AI features that support those products.',
+      'Worked on production backend systems, APIs, CRM integrations, booking and service workflows, and AI features that support those products.',
     contributionAreas: [
       'Backend feature development',
       'CRM and GoHighLevel integrations',

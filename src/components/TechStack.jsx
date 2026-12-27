@@ -51,16 +51,20 @@ const getCategoryIcon = (category, defaultColor) => {
   return colorMap[defaultColor]?.icon || Code2;
 };
 
+const cards = capabilities.map(card => ({
+  ...card, Icon: getCategoryIcon(card.category, card.color),
+}));
+
 function CapabilityCard({ card, index }) {
   const c = colorMap[card.color] || colorMap.cyan;
-  const IconComponent = getCategoryIcon(card.category, card.color);
+  const IconComponent = card.Icon;
 
   return (
     <motion.div
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-50px' }}
-      transition={{ duration: 0.5, delay: index * 0.08 }}
+      transition={{ duration: 0.5, delay: (index % 4) * 0.06 }}
       className={`glass-card p-6 border flex flex-col w-full h-full gap-5 hover:shadow-lg hover:bg-white/[0.02] transition-all group ${c.border}`}
     >
       {/* Card Header */}
@@ -134,7 +138,7 @@ export default function TechStack() {
       <div className="max-w-7xl mx-auto">
         <SectionHeader
           label="Technical Capabilities"
-          title="Core engineering strengths & workflows"
+          title="AI implementation and software engineering"
           subtitle="A practical view of the tools I use, what I use them for, and where they show up across projects, client work, and production systems."
         />
 
@@ -143,7 +147,7 @@ export default function TechStack() {
           onScroll={handleScroll}
           className="flex overflow-x-auto snap-x snap-mandatory gap-6 mt-12 pb-6 -mx-4 px-4 sm:mx-0 sm:px-0 md:grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 no-scrollbar items-stretch"
         >
-          {capabilities.map((card, i) => (
+          {cards.map((card, i) => (
             <div key={card.id} className="w-[80vw] sm:w-[300px] shrink-0 snap-center md:w-auto md:shrink md:snap-align-none flex">
               <CapabilityCard card={card} index={i} />
             </div>
