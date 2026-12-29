@@ -1,4 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="8" fill="#0d0f14"/>
-  <text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" font-family="monospace" font-size="18" font-weight="bold" fill="#00e5ff">M</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-21 -21 42 42"><rect x="-21" y="-21" width="42" height="42" rx="8" fill="#0c0b0a"/><g stroke="#ff5623" stroke-width="3.7"><path transform="rotate(0)" d="M0 5V19"/><path transform="rotate(22.5)" d="M0 5V19"/><path transform="rotate(45)" d="M0 5V19"/><path transform="rotate(67.5)" d="M0 5V19"/><path transform="rotate(90)" d="M0 5V19"/><path transform="rotate(112.5)" d="M0 5V19"/><path transform="rotate(135)" d="M0 5V19"/><path transform="rotate(157.5)" d="M0 5V19"/><path transform="rotate(180)" d="M0 5V19"/><path transform="rotate(202.5)" d="M0 5V19"/><path transform="rotate(225)" d="M0 5V19"/><path transform="rotate(247.5)" d="M0 5V19"/><path transform="rotate(270)" d="M0 5V19"/><path transform="rotate(292.5)" d="M0 5V19"/><path transform="rotate(315)" d="M0 5V19"/><path transform="rotate(337.5)" d="M0 5V19"/></g></svg>
