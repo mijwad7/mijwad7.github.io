@@ -1,7 +1,19 @@
 export const specialties = [
-  ['AI agents', 'I build research agents that cross-check information from multiple sources, fill gaps in business records and flag conflicting details for human review.', 'LLMs · MCP · RAG'],
-  ['Workflow automation', 'I use APIs and webhooks to connect quoting, scheduling and CRM systems. A single approval can update a customer record and trigger the next step in a booking.', 'n8n · Zapier · Make.com'],
-  ['Internal software', 'I build the interfaces, APIs and data models behind operations tools. That includes software that reads handwritten documents, checks required fields and reports inconsistencies.', 'Python · Django · React'],
+  [
+    'AI agents',
+    'I build agents that retrieve context from enterprise data, call tools and carry out multi-step tasks. I design how they verify sources, structure their outputs and decide when to ask for human approval.',
+    'LLMs · RAG · MCP · Tool calling',
+  ],
+  [
+    'Workflow automation',
+    'I connect business systems through APIs, webhooks and asynchronous jobs. My workflows use AI to interpret unstructured data and explicit business rules to validate results, route approvals and trigger actions.',
+    'Python · n8n · Make.com · Zapier',
+  ],
+  [
+    'Custom software',
+    'I build internal tools and customer-facing applications around the way a business operates. My work spans database design, backend services and the interfaces people use to review data and manage operations.',
+    'Django · FastAPI · PostgreSQL · React',
+  ],
 ]
 
 export const jobs = [
